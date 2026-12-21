@@ -29,7 +29,7 @@ docker compose up --build -d
 |---|---|
 | App | http://localhost:3000/health |
 | Prometheus | http://localhost:9090 (Status → Targets, Alerts) |
-| Grafana | http://localhost:3001 (admin / admin, dashboard "ESOF401 To-Do App") |
+| Grafana | http://localhost:3001 (anonymous access is on for the demo; admin password can be set with the `GRAFANA_ADMIN_PASSWORD` environment variable, default is a local-only demo value; dashboard "ESOF401 To-Do App") |
 
 Loki logs: Grafana → Explore → Loki → `{container="todo-app"}` or `{container="todo-app", level="error"}`.
 
