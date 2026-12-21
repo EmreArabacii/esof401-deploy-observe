@@ -1,0 +1,17 @@
+{
+  "name": "todo-observe",
+  "version": "1.0.0",
+  "description": "ESOF401 final: small to-do API packaged with Docker, built by GitHub Actions, observed with Prometheus, Grafana and Loki",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "prom-client": "^15.1.3"
+  },
+  "license": "MIT"
+}
+

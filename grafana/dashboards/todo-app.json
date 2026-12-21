@@ -1,0 +1,35 @@
+{
+  "uid": "todo-app",
+  "title": "ESOF401 To-Do App - Emre Berk Arabaci 20222022404",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "Requests per second by status",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "sum by (status) (rate(http_requests_total[1m]))", "legendFormat": "{{status}}" } ]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Response time p95 (seconds)",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, route) (rate(http_request_duration_seconds_bucket[1m])))", "legendFormat": "{{route}}" } ]
+    },
+    {
+      "id": 3, "type": "stat", "title": "Total requests",
+      "gridPos": { "x": 0, "y": 8, "w": 6, "h": 5 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "sum(http_requests_total)" } ]
+    },
+    {
+      "id": 4, "type": "logs", "title": "Application logs (level=error / warn)",
+      "gridPos": { "x": 6, "y": 8, "w": 18, "h": 10 },
+      "datasource": { "type": "loki", "uid": "loki" },
+      "targets": [ { "refId": "A", "expr": "{container=\"todo-app\", level=~\"error|warn\"}" } ]
+    }
+  ]
+}
+
