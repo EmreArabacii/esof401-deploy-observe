@@ -12,7 +12,7 @@ Needs Docker Desktop (Compose v2, and WSL 2 on Windows) and 8 GB RAM.
 git clone https://github.com/EmreArabacii/esof401-deploy-observe.git
 cd esof401-deploy-observe
 docker compose up --build -d
-./traffic.ps1
+powershell -ExecutionPolicy Bypass -File .\traffic.ps1
 ```
 
 | Service | URL |
@@ -57,7 +57,7 @@ npm test
 
 ## Notes
 
-- `traffic.ps1` sends normal requests, 404/400 warnings, `/error` failures and `/slow` calls. Call `/error` in a loop for about a minute to make the HighErrorRate alert fire.
+- If PowerShell says running scripts is disabled, that is why the command above uses `-ExecutionPolicy Bypass` (it applies to this one run only). `traffic.ps1` sends normal requests, 404/400 warnings, `/error` failures and `/slow` calls. Call `/error` in a loop for about a minute to make the HighErrorRate alert fire.
 - If Docker says the engine is not running on Windows, install WSL 2 (`wsl --install`), restart and start Docker Desktop again.
 - `GRAFANA_ADMIN_PASSWORD` can be set to change the Grafana admin password.
 - The full explanation of the configuration files, tool choices and evidence screenshots is in the project report.
